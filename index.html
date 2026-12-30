@@ -1,0 +1,3747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>松口气 · Exhale</title>
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --bg-warm: #F4ECE1;
+      --surface: #FFFCF8;
+      --surface-soft: #F3ECE2;
+      --border: rgba(68, 56, 46, 0.10);
+      --border-strong: rgba(68, 56, 46, 0.18);
+
+      --text: #3F352D;
+      --text-secondary: #74665A;
+      --text-muted: #9A8D80;
+
+      --terracotta: #D98A6C;
+      --terracotta-hover: #CE7C5D;
+      --terracotta-soft: rgba(217, 138, 108, 0.14);
+
+      --sage: #7FA087;
+      --sage-soft: rgba(127, 160, 135, 0.18);
+      --sun: #E8C56B;
+      --sun-soft: rgba(232, 197, 107, 0.24);
+      --dusk: #E2B4B2;
+      --dusk-soft: rgba(226, 180, 178, 0.26);
+      --mist: #9AB0C1;
+      --mist-soft: rgba(154, 176, 193, 0.22);
+
+      --shadow-card: 0 18px 46px -22px rgba(79, 58, 42, 0.22), 0 4px 14px -8px rgba(79, 58, 42, 0.10);
+      --shadow-btn: 0 10px 24px -10px rgba(217, 138, 108, 0.55);
+      --shadow-soft: 0 4px 14px -8px rgba(68, 56, 46, 0.18);
+
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Songti SC", "STSong", "Hiragino Mincho ProN", Georgia, serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(ellipse 680px 420px at 14% 8%, rgba(232, 197, 107, 0.14), transparent 65%),
+        radial-gradient(ellipse 560px 420px at 88% 12%, rgba(226, 180, 178, 0.16), transparent 65%),
+        radial-gradient(ellipse 640px 460px at 52% 96%, rgba(127, 160, 135, 0.13), transparent 70%);
+      background-attachment: fixed;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===== Top Bar ===== */
+    .topbar {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 28px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-left: 2px;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 252, 248, 0.78);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:active {
+      transform: translateY(0);
+    }
+
+    .nav-btn[aria-pressed="true"] {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .nav-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* ===== Main Stage ===== */
+    .stage {
+      flex: 1;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .view {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: viewEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .view.is-leaving {
+      animation: viewLeave 0.22s ease both;
+      pointer-events: none;
+    }
+
+    @keyframes viewEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes viewLeave {
+      from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.99);
+      }
+    }
+
+    /* ===== Home View ===== */
+    .greeting {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .greeting-title {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .greeting-desc {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .composer-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 26px 26px 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .input-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .thought-input {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text);
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .thought-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .thought-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: rgba(217, 138, 108, 0.55);
+      box-shadow: 0 0 0 4px rgba(217, 138, 108, 0.12);
+    }
+
+    .section-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      padding: 0 2px;
+    }
+
+    /* Mood chips */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mood-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 8px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      min-width: 0;
+    }
+
+    .mood-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      background: #FFFFFF;
+    }
+
+    .mood-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(63, 53, 45, 0.08);
+      transition: transform 0.18s ease;
+    }
+
+    .mood-btn[data-mood="yellow"] .mood-dot { background: var(--sun); }
+    .mood-btn[data-mood="green"] .mood-dot { background: var(--sage); }
+    .mood-btn[data-mood="pink"] .mood-dot { background: var(--dusk); }
+    .mood-btn[data-mood="blue"] .mood-dot { background: var(--mist); }
+
+    .mood-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .mood-btn[aria-pressed="true"] .mood-dot {
+      transform: scale(1.22);
+    }
+
+    .mood-btn[aria-pressed="true"] .mood-label {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .mood-btn[data-mood="yellow"][aria-pressed="true"] {
+      background: var(--sun-soft);
+      border-color: rgba(212, 174, 77, 0.65);
+    }
+    .mood-btn[data-mood="green"][aria-pressed="true"] {
+      background: var(--sage-soft);
+      border-color: rgba(127, 160, 135, 0.65);
+    }
+    .mood-btn[data-mood="pink"][aria-pressed="true"] {
+      background: var(--dusk-soft);
+      border-color: rgba(210, 152, 149, 0.65);
+    }
+    .mood-btn[data-mood="blue"][aria-pressed="true"] {
+      background: var(--mist-soft);
+      border-color: rgba(130, 156, 178, 0.65);
+    }
+
+    /* Mode capsule */
+    .mode-capsule {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      padding: 9px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      text-align: center;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--text);
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 2px 8px -3px rgba(68, 56, 46, 0.18);
+    }
+
+    /* Primary Draw CTA */
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      padding-top: 4px;
+    }
+
+    .primary-btn {
+      min-width: 196px;
+      padding: 13px 32px;
+      border-radius: var(--radius-pill);
+      background: var(--terracotta);
+      color: #FFFDF9;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      box-shadow: var(--shadow-btn);
+      transition: background-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      background: var(--terracotta-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -12px rgba(217, 138, 108, 0.68);
+    }
+
+    .primary-btn:active {
+      transform: translateY(0);
+    }
+
+    .stage-footnote {
+      margin: 18px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    /* ===== Result View ===== */
+    .result-context {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .context-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 252, 248, 0.85);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+      max-width: 100%;
+    }
+
+    .context-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .context-quote {
+      max-width: 320px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .result-slot {
+      width: 100%;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .result-slot.is-refreshing {
+      opacity: 0.25;
+      transform: translateY(8px) scale(0.985);
+    }
+
+    .result-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 34px 32px 30px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      min-height: 312px;
+      justify-content: center;
+    }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    .card-badge.mode-specimen {
+      background: var(--sage-soft);
+      color: #4D6A54;
+    }
+
+    .card-badge.mode-pause {
+      background: var(--mist-soft);
+      color: #4B6070;
+    }
+
+    .card-badge.mode-flip {
+      background: var(--dusk-soft);
+      color: #7A5452;
+    }
+
+    .card-tags {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: -6px;
+    }
+
+    .tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      opacity: 0.85;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    /* ===== Mode 1: Specimen SVG + gentle breathing animations ===== */
+    .specimen-art {
+      width: 156px;
+      height: 116px;
+      display: grid;
+      place-items: center;
+      margin: 2px 0;
+    }
+
+    .specimen-art svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .anim-float {
+      animation: gentleFloat 4.8s ease-in-out infinite;
+    }
+
+    .anim-sway {
+      transform-origin: 50% 88%;
+      animation: gentleSway 5.2s ease-in-out infinite;
+    }
+
+    .anim-sway-top {
+      transform-origin: 50% 10%;
+      animation: gentleSway 4.6s ease-in-out infinite;
+    }
+
+    .anim-pulse {
+      transform-origin: center;
+      animation: gentlePulse 4.4s ease-in-out infinite;
+    }
+
+    .anim-drift {
+      animation: gentleDrift 6.4s ease-in-out infinite;
+    }
+
+    .anim-drift-reverse {
+      animation: gentleDriftReverse 7.2s ease-in-out infinite;
+    }
+
+    .anim-drop {
+      animation: gentleDrop 3.2s ease-in-out infinite;
+    }
+
+    .anim-drop-delay {
+      animation: gentleDrop 3.6s ease-in-out 1.1s infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-2.2deg); }
+      50% { transform: rotate(2.6deg); }
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(0.97); opacity: 0.86; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
+
+    @keyframes gentleDrift {
+      0%, 100% { transform: translateX(-4px); opacity: 0.78; }
+      50% { transform: translateX(5px); opacity: 0.98; }
+    }
+
+    @keyframes gentleDriftReverse {
+      0%, 100% { transform: translateX(4px); opacity: 0.72; }
+      50% { transform: translateX(-5px); opacity: 0.96; }
+    }
+
+    @keyframes gentleDrop {
+      0% { transform: translateY(-5px); opacity: 0; }
+      25% { opacity: 0.72; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(10px); opacity: 0; }
+    }
+
+    .card-metaphor {
+      margin: 0;
+      max-width: 440px;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.82;
+    }
+
+    .card-question {
+      margin: 0;
+      max-width: 430px;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px dashed rgba(68, 56, 46, 0.14);
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+
+    /* ===== Mode 2: Pause 4s breathing halo + phrase fade-in ===== */
+    .pause-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .pause-ring-wrap {
+      width: 168px;
+      height: 168px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      margin: 4px 0;
+    }
+
+    .pause-halo {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 138, 108, 0.34) 0%, rgba(232, 197, 107, 0.22) 48%, rgba(154, 176, 193, 0.10) 70%, transparent 76%);
+      transform: scale(0.76);
+      opacity: 0.65;
+    }
+
+    .pause-halo.is-breathing {
+      animation: breathHalo4s 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+    }
+
+    .pause-halo.is-settled {
+      transform: scale(0.84);
+      opacity: 0.55;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .pause-ring-border {
+      position: absolute;
+      inset: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(217, 138, 108, 0.28);
+      transform: scale(0.82);
+      opacity: 0.5;
+    }
+
+    .pause-ring-border.is-breathing {
+      animation: breathRing4s 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+    }
+
+    .pause-ring-core {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid rgba(217, 138, 108, 0.35);
+      box-shadow: 0 8px 24px -14px rgba(217, 138, 108, 0.55);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.12em;
+      z-index: 1;
+      transition: border-color 0.4s ease, color 0.4s ease;
+    }
+
+    @keyframes breathHalo4s {
+      0% { transform: scale(0.72); opacity: 0.52; }
+      45% { transform: scale(1.16); opacity: 1; }
+      100% { transform: scale(0.78); opacity: 0.58; }
+    }
+
+    @keyframes breathRing4s {
+      0% { transform: scale(0.80); opacity: 0.38; }
+      45% { transform: scale(1.18); opacity: 0.85; }
+      100% { transform: scale(0.84); opacity: 0.42; }
+    }
+
+    .pause-phrase {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      min-height: 40px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pause-phrase.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pause-meta {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .replay-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    /* ===== Mode 3: Flip note with true CSS 3D flip ===== */
+    .flip-scene {
+      width: 100%;
+      perspective: 1200px;
+    }
+
+    .flip-inner {
+      display: grid;
+      position: relative;
+      width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      grid-area: 1 / 1;
+      width: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 34px 32px 30px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+      min-height: 312px;
+    }
+
+    .flip-face-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #FFFCF8 0%, #FAF3EA 100%);
+    }
+
+    .flip-prompt {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 420px;
+    }
+
+    .flip-options {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .flip-choice {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .flip-choice:hover {
+      border-color: rgba(217, 138, 108, 0.58);
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .choice-key {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .flip-picked-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--terracotta-soft);
+      color: #8F4F38;
+      font-size: 12px;
+      max-width: 100%;
+    }
+
+    .flip-reply-text {
+      margin: 0;
+      max-width: 440px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .flip-action-box {
+      width: 100%;
+      max-width: 440px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px dashed rgba(217, 138, 108, 0.42);
+      text-align: left;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .flip-action-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .flip-back-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    /* Inline note & done bar (Stage 3 persisted) */
+    .note-box {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: viewEnter 0.25s ease both;
+    }
+
+    .note-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .note-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .note-input {
+      flex: 1 1 220px;
+      min-width: 0;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 14px;
+      color: var(--text);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .note-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: rgba(217, 138, 108, 0.55);
+    }
+
+    .done-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .done-check:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .done-check input[type="checkbox"] {
+      accent-color: var(--sage);
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .done-check.is-checked {
+      background: var(--sage-soft);
+      border-color: rgba(127, 160, 135, 0.55);
+      color: #46614D;
+      font-weight: 500;
+    }
+
+    .save-status {
+      font-size: 11px;
+      color: var(--sage);
+      min-height: 15px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .save-status.is-visible {
+      opacity: 1;
+    }
+
+    /* Result Action Buttons */
+    .result-actions {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .action-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .action-btn:active {
+      transform: translateY(0);
+    }
+
+    .action-btn-primary {
+      background: var(--terracotta);
+      color: #FFFDF9;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .action-btn-primary:hover {
+      background: var(--terracotta-hover);
+    }
+
+    .action-btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .action-btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: #FFFFFF;
+    }
+
+    .action-btn-ghost {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+    }
+
+    .action-btn-ghost:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    /* ===== Drawer & Modal ===== */
+    .scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(63, 53, 45, 0.22);
+      backdrop-filter: blur(2px);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .scrim.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(380px, 92vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: -16px 0 42px -20px rgba(63, 53, 45, 0.24);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(102%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 20px 22px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .icon-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      font-size: 18px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .icon-close:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .drawer-toolbar {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .mini-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: #FFFFFF;
+    }
+
+    .mini-btn-danger:hover {
+      border-color: rgba(217, 138, 108, 0.65);
+      color: #A0523A;
+    }
+
+    .drawer-stats {
+      padding: 11px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #FCF9F4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stats-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .stats-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stat-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(63, 53, 45, 0.08);
+    }
+
+    .drawer-body {
+      flex: 1;
+      padding: 16px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .drawer-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      padding: 24px 12px;
+    }
+
+    .record-item {
+      padding: 14px 15px;
+      border-radius: var(--radius-lg);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .record-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .record-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .record-mode {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .record-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .record-trigger {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .record-mood-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .record-note {
+      margin: 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px dashed rgba(68, 56, 46, 0.14);
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .record-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .record-done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .record-done-toggle input[type="checkbox"] {
+      accent-color: var(--sage);
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .record-done-toggle.is-done {
+      color: #46614D;
+      font-weight: 500;
+    }
+
+    .modal-footer-gap {
+      gap: 10px;
+    }
+
+    .danger-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: #C96F57;
+      color: #FFFDF9;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .danger-btn:hover {
+      background: #B85F47;
+      transform: translateY(-1px);
+    }
+
+    .empty-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+    }
+
+    .drawer-empty-title {
+      margin: 4px 0 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .drawer-empty-desc {
+      margin: 0;
+      max-width: 260px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Help Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal.is-open {
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    .modal-card {
+      width: min(440px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 24px 26px;
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal.is-open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .modal-body {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .modal-body p {
+      margin: 0 0 10px;
+    }
+
+    .modal-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Toast */
+    #dialog-modal {
+      background: rgba(63, 53, 45, 0.20);
+      backdrop-filter: blur(2px);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(63, 53, 45, 0.9);
+      color: #FFFDF9;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 10px 26px -12px rgba(63, 53, 45, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 80;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsive adjustments (640px min target) */
+    @media (max-width: 680px) {
+      .topbar {
+        padding: 16px 18px 6px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .nav-btn {
+        padding: 7px 11px;
+        font-size: 12px;
+      }
+
+      .stage {
+        padding: 16px 18px 28px;
+      }
+
+      .greeting-title {
+        font-size: 26px;
+      }
+
+      .composer-card {
+        padding: 20px 18px;
+      }
+
+      .result-card,
+      .flip-face {
+        padding: 26px 20px 24px;
+      }
+
+      .mode-btn {
+        padding: 8px 6px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .mood-grid,
+      .mode-capsule {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .mode-capsule {
+        border-radius: var(--radius-lg);
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .pause-phrase {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M5 18C5.5 11.5 10.5 6.5 19 5C17.5 13.5 12.5 18.5 6 19" stroke="#7FA087" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 19C8 15 11.5 12 15.5 9.5" stroke="#D98A6C" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="brand-title">松口气</h1>
+      <span class="brand-sub">Exhale</span>
+    </div>
+
+    <nav class="topbar-actions" aria-label="顶部功能">
+      <button type="button" class="nav-btn" id="btn-sound" aria-pressed="false" aria-label="切换声音开关">
+        <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path d="M18.8 5.8a9 9 0 0 1 0 12.4"/>
+        </svg>
+        <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+          <line x1="22" y1="9" x2="16" y2="15"/>
+          <line x1="16" y1="9" x2="22" y2="15"/>
+        </svg>
+        <span id="label-sound">声音开</span>
+      </button>
+
+      <button type="button" class="nav-btn" id="btn-records" aria-controls="records-drawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/>
+          <line x1="8" y1="9" x2="16" y2="9"/>
+          <line x1="8" y1="13" x2="16" y2="13"/>
+          <line x1="8" y1="17" x2="12" y2="17"/>
+        </svg>
+        <span>我的记录</span>
+      </button>
+
+      <button type="button" class="nav-btn" id="btn-help" aria-controls="help-modal" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M9.6 9.5a2.4 2.4 0 0 1 4.6 1c0 1.5-2.2 1.8-2.2 3.2"/>
+          <circle cx="12" cy="17" r="0.8" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>帮助说明</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- 主舞台 -->
+  <main class="stage">
+    <!-- 初始态 -->
+    <section id="view-home" class="view" aria-label="抽卡首页">
+      <div class="greeting">
+        <h2 class="greeting-title" id="greeting-title">嗨，先慢半拍。</h2>
+        <p class="greeting-desc" id="greeting-desc">不用急着把事情想清楚，写下一句，或点个颜色，抽张小卡陪你喘口气。</p>
+      </div>
+
+      <div class="composer-card">
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="thought-input"
+            class="thought-input"
+            maxlength="80"
+            placeholder="现在什么事让你有点乱？写一句就好"
+            aria-label="写一句让你有点乱的事"
+          />
+        </div>
+
+        <div class="section-row">
+          <div class="section-label">
+            <span>或者，先点一下此刻的颜色</span>
+            <span id="mood-hint">随手点一个就好</span>
+          </div>
+          <div class="mood-grid" role="group" aria-label="情绪色块快捷按钮">
+            <button type="button" class="mood-btn" data-mood="yellow" aria-pressed="false">
+              <span class="mood-dot" aria-hidden="true"></span>
+              <span class="mood-label">想动起来</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="green" aria-pressed="false">
+              <span class="mood-dot" aria-hidden="true"></span>
+              <span class="mood-label">有点累</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="pink" aria-pressed="false">
+              <span class="mood-dot" aria-hidden="true"></span>
+              <span class="mood-label">在意关系</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="blue" aria-pressed="false">
+              <span class="mood-dot" aria-hidden="true"></span>
+              <span class="mood-label">卡壳乱想</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-row">
+          <div class="section-label">
+            <span>选一种陪你的方式</span>
+            <span></span>
+          </div>
+          <div class="mode-capsule" role="group" aria-label="抽卡模式切换">
+            <button type="button" class="mode-btn" data-mode="random" aria-pressed="true">随机盲盒</button>
+            <button type="button" class="mode-btn" data-mode="specimen" aria-pressed="false">万物标本</button>
+            <button type="button" class="mode-btn" data-mode="pause" aria-pressed="false">一拍即停</button>
+            <button type="button" class="mode-btn" data-mode="flip" aria-pressed="false">翻面纸条</button>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button type="button" class="primary-btn" id="btn-draw">抽一张</button>
+        </div>
+      </div>
+
+      <p class="stage-footnote">只留在你这台电脑里 · 不联网，不登录，谁也看不见</p>
+    </section>
+
+    <!-- 结果态 -->
+    <section id="view-result" class="view hidden" aria-label="抽卡结果">
+      <div class="result-context" id="result-context"></div>
+
+      <div class="result-slot" id="result-slot" aria-live="polite"></div>
+
+      <div class="note-box" id="note-box">
+        <div class="note-box-header">
+          <span>记一笔此刻的感受</span>
+          <span class="save-status" id="save-status" role="status" aria-live="polite">记下来了</span>
+        </div>
+        <div class="note-row">
+          <input
+            type="text"
+            id="note-input"
+            class="note-input"
+            maxlength="120"
+            placeholder="写一句话留给自己就好..."
+            aria-label="记一笔感受"
+          />
+          <label class="done-check" id="done-check-label">
+            <input type="checkbox" id="done-checkbox" />
+            <span>已试过小动作</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="action-btn action-btn-primary" id="btn-redraw">再抽一张</button>
+        <button type="button" class="action-btn action-btn-secondary" id="btn-note">记一笔感受</button>
+        <button type="button" class="action-btn action-btn-ghost" id="btn-back">返回重新说</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 遮罩 -->
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <!-- 我的记录抽屉 -->
+  <aside class="drawer" id="records-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="drawer-title">我的记录</h2>
+      <button type="button" class="icon-close" id="btn-close-drawer" aria-label="关闭我的记录">×</button>
+    </div>
+
+    <div class="drawer-toolbar">
+      <button type="button" class="mini-btn" id="btn-export">导出备份</button>
+      <button type="button" class="mini-btn" id="btn-import">导入备份</button>
+      <button type="button" class="mini-btn mini-btn-danger" id="btn-clear">清空</button>
+      <input type="file" id="import-file" accept=".json,application/json" class="hidden" aria-label="选择备份文件导入" />
+    </div>
+
+    <div class="drawer-stats" id="drawer-stats" aria-label="这 7 天的心情色盘">
+      <span class="stats-label" id="stats-label">这 7 天的心情色盘</span>
+      <div class="stats-dots" id="stats-dots"></div>
+    </div>
+
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- 帮助说明弹窗 -->
+  <div class="modal" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="help-title">关于《松口气》</h2>
+        <button type="button" class="icon-close" id="btn-close-help" aria-label="关闭帮助说明">×</button>
+      </div>
+      <div class="modal-body">
+        <p>这是一只安静的小盲盒，只留在你的电脑里陪你。不用登录，也不联网，你写的每一句话都不会传到别处。</p>
+        <p><strong>三种陪法</strong>：轻轻晃动的<strong>万物标本</strong>、带一声轻响和呼吸光圈的<strong>一拍即停</strong>、选完会翻面的<strong>翻面纸条</strong>。</p>
+        <p>你抽过的卡和写下的感受，都安静收在「我的记录」里。换电脑或怕弄丢的话，随时导出留一份备份就好。</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="action-btn action-btn-secondary" id="btn-help-ok">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用确认/提示弹窗（清空二次确认 & 汇入结果提示） -->
+  <div class="modal" id="dialog-modal" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="dialog-title">提示</h2>
+        <button type="button" class="icon-close" id="btn-close-dialog" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="dialog-message"></p>
+      </div>
+      <div class="modal-footer modal-footer-gap" id="dialog-footer"></div>
+    </div>
+  </div>
+
+  <!-- 轻提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===== 1. 情绪配置与关键词规则（可扩展） ===== */
+      const MOODS = {
+        yellow: {
+          label: "想动起来",
+          color: "#E8C56B",
+          keywords: ["选择", "纠结", "方向", "拖延", "开始", "目标", "意义", "没劲", "完美", "修改", "工作", "计划"]
+        },
+        green: {
+          label: "有点累",
+          color: "#7FA087",
+          keywords: ["累", "疲惫", "没电", "加班", "休息", "喘气", "烦", "撑不住", "身体", "头晕", "困", "崩溃", "难受"]
+        },
+        pink: {
+          label: "在意关系",
+          color: "#E2B4B2",
+          keywords: ["消息", "回复", "朋友", "家人", "恋人", "感情", "失望", "委屈", "在意", "冷淡", "吵架", "拒绝", "哭", "想哭", "难过", "伤心", "孤单", "好惨"]
+        },
+        blue: {
+          label: "卡壳乱想",
+          color: "#9AB0C1",
+          keywords: ["焦虑", "担心", "害怕", "失眠", "睡不着", "深夜", "卡住", "内耗", "复盘", "紧张", "不安", "哭", "想哭", "难过", "伤心", "崩溃", "难受", "低落", "孤单", "好惨", "撑不住"]
+        }
+      };
+
+      // 当输入命中这些脆弱/难过关键词时，避开偏效率提醒的卡片，优先温柔接住情绪
+      const VULNERABLE_KEYWORDS = ["哭", "想哭", "难过", "伤心", "崩溃", "难受", "低落", "孤单", "好惨", "撑不住"];
+
+      const MODE_LABELS = {
+        random: "随机盲盒",
+        specimen: "万物标本",
+        pause: "一拍即停",
+        flip: "翻面纸条"
+      };
+
+      const SOUND_LABELS = {
+        drop: "水滴声",
+        chime: "风铃声",
+        bell: "低柔钟声",
+        crisp: "清脆铃声",
+        wood: "暖木轻敲"
+      };
+
+      /* ===== 2. 24 张精品卡片库（结构清晰，便于日后新增） =====
+       * 字段约定：
+       * - id: 全局唯一卡片 ID
+       * - mode: "specimen" | "pause" | "flip"
+       * - tags: 情绪标签数组，取自 ["yellow", "green", "pink", "blue"]
+       * - tone: "gentle"（温柔接住） | "efficiency"（效率/行动提醒，脆弱词触发时自动避开）
+       */
+      const CARDS = [
+        /* ----- 模式一：万物标本（8 张） ----- */
+        {
+          id: "specimen-1",
+          mode: "specimen",
+          tags: ["green", "blue"],
+          tone: "gentle",
+          art: "moss",
+          title: "刚淋过雨的苔藓",
+          metaphor: "它没有开花，也不着急往上长，只是稳稳吸饱了一点湿气。",
+          question: "你今天是不是也只需要“把电量回满 10%”就够了？"
+        },
+        {
+          id: "specimen-2",
+          mode: "specimen",
+          tags: ["yellow", "green"],
+          tone: "gentle",
+          art: "blinds",
+          title: "午后斜进来的百叶窗光",
+          metaphor: "光没有照亮整个房间，却刚好暖到你手边这一块。",
+          question: "眼前的烂摊子里，有没有哪一小块其实已经做好了？"
+        },
+        {
+          id: "specimen-3",
+          mode: "specimen",
+          tags: ["yellow", "blue"],
+          tone: "gentle",
+          art: "orange",
+          title: "还没完全熟透的橘子",
+          metaphor: "酸味说明它还在攒糖分，不是长坏了。",
+          question: "你现在焦虑的这件事，会不会只是“时候还没到”？"
+        },
+        {
+          id: "specimen-4",
+          mode: "specimen",
+          tags: ["blue", "pink"],
+          tone: "gentle",
+          art: "lake",
+          title: "起雾的早班湖面",
+          metaphor: "雾厚不是因为对面没路，只是现在适合慢走。",
+          question: "如果今天必须少看清一件事，你愿意先放下哪件？"
+        },
+        {
+          id: "specimen-5",
+          mode: "specimen",
+          tags: ["yellow", "green"],
+          tone: "gentle",
+          art: "clover",
+          title: "墙角冒头的三叶草",
+          metaphor: "它没等别人给它松土，自己找了条缝就出来了。",
+          question: "现在最省力、不用等任何人批准的一小步是什么？"
+        },
+        {
+          id: "specimen-6",
+          mode: "specimen",
+          tags: ["green", "pink"],
+          tone: "gentle",
+          art: "clothesline",
+          title: "风吹过晾衣绳",
+          metaphor: "衣服晃来晃去看起来很乱，其实是在慢慢变干。",
+          question: "那些让你烦躁的情绪，是不是正在离开你的路上？"
+        },
+        {
+          id: "specimen-7",
+          mode: "specimen",
+          tags: ["pink", "blue"],
+          tone: "gentle",
+          art: "cloud",
+          title: "傍晚收起来的云",
+          metaphor: "天色暗下来不是结束，只是轮到休息和消化了。",
+          question: "今天如果只允许自己对一件事说“明天再说”，你选哪件？"
+        },
+        {
+          id: "specimen-8",
+          mode: "specimen",
+          tags: ["green", "yellow"],
+          tone: "gentle",
+          art: "pebble",
+          title: "溪水里打磨过的鹅卵石",
+          metaphor: "它本来也不是圆的，是在流动里慢慢学会了不硌手。",
+          question: "你刚才对自己说过的哪句重话，其实可以换个温柔点的说法？"
+        },
+
+        /* ----- 模式二：一拍即停（8 张） ----- */
+        { id: "pause-1", mode: "pause", tags: ["green"], tone: "gentle", sound: "drop", title: "先松开牙关" },
+        { id: "pause-2", mode: "pause", tags: ["blue"], tone: "gentle", sound: "chime", title: "把肩膀垂下来" },
+        { id: "pause-3", mode: "pause", tags: ["green"], tone: "gentle", sound: "bell", title: "去接杯温水" },
+        { id: "pause-4", mode: "pause", tags: ["yellow"], tone: "gentle", sound: "crisp", title: "离开屏幕一分钟" },
+        { id: "pause-5", mode: "pause", tags: ["pink"], tone: "gentle", sound: "wood", title: "这不怪现在的你" },
+        { id: "pause-6", mode: "pause", tags: ["blue"], tone: "gentle", sound: "drop", title: "不用今晚想完" },
+        { id: "pause-7", mode: "pause", tags: ["yellow"], tone: "gentle", sound: "chime", title: "先做最小的一格" },
+        { id: "pause-8", mode: "pause", tags: ["pink"], tone: "gentle", sound: "bell", title: "先照顾你的体感" },
+
+        /* ----- 模式三：翻面纸条（8 张） ----- */
+        {
+          id: "flip-1",
+          mode: "flip",
+          tags: ["yellow", "blue"],
+          tone: "efficiency",
+          title: "关于拖延",
+          prompt: "你现在卡住，更像哪一种？",
+          options: [
+            {
+              key: "A",
+              label: "怕做不好干脆不动",
+              reply: "你是把“初稿”当成了“期末考试”。",
+              action: "新建空白文档，只允许自己写最丑的 3 行字。"
+            },
+            {
+              key: "B",
+              label: "知道怎么做但不想碰",
+              reply: "你只是讨厌开始前那 30 秒的阻力。",
+              action: "定 5 分钟闹钟，时间一到立刻可以停。"
+            }
+          ]
+        },
+        {
+          id: "flip-2",
+          mode: "flip",
+          tags: ["pink", "blue"],
+          tone: "gentle",
+          title: "关于回消息",
+          prompt: "那条没回的消息，卡在哪了？",
+          options: [
+            {
+              key: "A",
+              label: "怕回得不够好",
+              reply: "大家没拿着放大镜看你的标点。",
+              action: "写一句最直白的真话，别再删改超过 10 秒。"
+            },
+            {
+              key: "B",
+              label: "根本不想接这茬",
+              reply: "不想接就是答案，拖着只是在双倍耗电。",
+              action: "先发一句“晚点仔细看回复你”，腾出脑子。"
+            }
+          ]
+        },
+        {
+          id: "flip-3",
+          mode: "flip",
+          tags: ["green", "blue"],
+          tone: "gentle",
+          title: "关于疲惫",
+          prompt: "现在的累，更偏哪种？",
+          options: [
+            {
+              key: "A",
+              label: "身体真的没电了",
+              reply: "硬撑出来的产出，明天还得返工。",
+              action: "关掉一个提醒，闭眼趴 8 分钟不刷手机。"
+            },
+            {
+              key: "B",
+              label: "脑子塞了太多杂念",
+              reply: "你不是机器过热，是后台开了太多标签页。",
+              action: "拿张纸把脑子里 3 件烦心事写下来，圈出今天不用管的 2 件。"
+            }
+          ]
+        },
+        {
+          id: "flip-4",
+          mode: "flip",
+          tags: ["yellow", "pink"],
+          tone: "gentle",
+          title: "关于选择",
+          prompt: "二选一纠结时，你更怕哪种结果？",
+          options: [
+            {
+              key: "A",
+              label: "怕选错后悔",
+              reply: "世上很少有“一错到底”的决定，大多能边走边修。",
+              action: "假设已经选了 A，留意自己第一秒是松了口气还是有点失落。"
+            },
+            {
+              key: "B",
+              label: "怕让别人失望",
+              reply: "委屈自己换来的懂事，最后一定会变质。",
+              action: "在心里练一遍怎么温和地说“这次我可能不太方便”。"
+            }
+          ]
+        },
+        {
+          id: "flip-5",
+          mode: "flip",
+          tags: ["yellow", "green"],
+          tone: "efficiency",
+          title: "关于完美主义",
+          prompt: "这件事你一直在改，是因为？",
+          options: [
+            {
+              key: "A",
+              label: "还能变得更好",
+              reply: "好，但“完成”比“完美”多了一条起跑线。",
+              action: "给自己设一个“到点就停”的死线，把现在的版本另存为 v1。"
+            },
+            {
+              key: "B",
+              label: "没准备好被看见",
+              reply: "别人看到的是结果，不会知道你改了第几遍。",
+              action: "先发给 1 个你信任的人看一眼，打破“藏着掖着”的感觉。"
+            }
+          ]
+        },
+        {
+          id: "flip-6",
+          mode: "flip",
+          tags: ["pink", "blue"],
+          tone: "gentle",
+          title: "关于情绪内耗",
+          prompt: "刚才那个小插曲，最刺你的是？",
+          options: [
+            {
+              key: "A",
+              label: "觉得自己没做好",
+              reply: "把一次失手当成“我这个人不行”，太不公平了。",
+              action: "用对好朋友的语气，给自己复述一遍刚才的事。"
+            },
+            {
+              key: "B",
+              label: "觉得对方没在意",
+              reply: "对方的冷淡，九成是因为他自己也忙乱，不一定针对你。",
+              action: "把注意力收回手头，去整理一下桌面上的一个角落。"
+            }
+          ]
+        },
+        {
+          id: "flip-7",
+          mode: "flip",
+          tags: ["yellow"],
+          tone: "efficiency",
+          title: "关于目标感",
+          prompt: "最近觉得没劲，是因为？",
+          options: [
+            {
+              key: "A",
+              label: "事情太多不知道先干嘛",
+              reply: "大山不能一口吞，但石头能一颗颗搬。",
+              action: "从清单里挑一件 3 分钟就能划掉的小事立刻做掉。"
+            },
+            {
+              key: "B",
+              label: "不知道做完有啥意义",
+              reply: "意义有时候不是想出来的，是做完顺手捡到的。",
+              action: "只选一件“做完我会觉得清爽一点”的小事。"
+            }
+          ]
+        },
+        {
+          id: "flip-8",
+          mode: "flip",
+          tags: ["blue", "green"],
+          tone: "gentle",
+          title: "关于夜晚失眠/停不下来",
+          prompt: "大脑还在加班，它在忙什么？",
+          options: [
+            {
+              key: "A",
+              label: "反复复盘白天的话",
+              reply: "已经关机的戏院，没必要自己坐在观众席重播。",
+              action: "写下“明天早上 10 点再处理”，然后把手机放远一臂。"
+            },
+            {
+              key: "B",
+              label: "提前担心明天的事",
+              reply: "担心不会让明天变容易，只会透支今晚的你。",
+              action: "做 3 次缓慢呼气，每次呼气比吸气多 2 秒。"
+            }
+          ]
+        }
+      ];
+
+      /* ===== 3. Web Audio 轻柔合成音效引擎（5 种短音） ===== */
+      const SoundEngine = {
+        ctx: null,
+        playedCount: 0,
+        lastSound: null,
+
+        ensureContext() {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) {
+            return null;
+          }
+          if (!this.ctx) {
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === "suspended") {
+            this.ctx.resume().catch(function () {});
+          }
+          return this.ctx;
+        },
+
+        play(type) {
+          if (state.isMuted) {
+            return false;
+          }
+          const ctx = this.ensureContext();
+          if (!ctx) {
+            return false;
+          }
+
+          const now = ctx.currentTime + 0.02;
+          if (type === "drop") {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(240, now + 0.24);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.14, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.45);
+          } else if (type === "chime") {
+            [523.25, 659.25, 783.99].forEach(function (freq, idx) {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              const t = now + idx * 0.09;
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, t);
+              gain.gain.setValueAtTime(0.0001, t);
+              gain.gain.linearRampToValueAtTime(0.075, t + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.15);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(t);
+              osc.stop(t + 1.2);
+            });
+          } else if (type === "bell") {
+            [293.66, 587.33].forEach(function (freq, idx) {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, now);
+              const peak = idx === 0 ? 0.13 : 0.04;
+              const dur = idx === 0 ? 1.85 : 1.05;
+              gain.gain.setValueAtTime(0.0001, now);
+              gain.gain.linearRampToValueAtTime(peak, now + 0.025);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now);
+              osc.stop(now + dur + 0.05);
+            });
+          } else if (type === "crisp") {
+            const osc = ctx.createOscillator();
+            const over = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            over.type = "triangle";
+            osc.frequency.setValueAtTime(880, now);
+            over.frequency.setValueAtTime(1760, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.085, now + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+            osc.connect(gain);
+            over.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            over.start(now);
+            osc.stop(now + 0.75);
+            over.stop(now + 0.75);
+          } else if (type === "wood") {
+            const osc = ctx.createOscillator();
+            const filter = ctx.createBiquadFilter();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(190, now + 0.12);
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(680, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.18, now + 0.008);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.26);
+          }
+
+          this.playedCount += 1;
+          this.lastSound = type;
+          return true;
+        }
+      };
+
+      /* ===== 4. 8 张万物标本矢量剪影（纯内置 SVG） ===== */
+      function svgEl(tag, attrs, children) {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            el.setAttribute(k, String(attrs[k]));
+          });
+        }
+        if (children) {
+          children.forEach(function (child) {
+            if (child) {
+              el.appendChild(child);
+            }
+          });
+        }
+        return el;
+      }
+
+      function createSpecimenSvg(artKey) {
+        const base = { width: 156, height: 116, viewBox: "0 0 156 116", "aria-hidden": "true" };
+
+        switch (artKey) {
+          case "moss":
+            return svgEl("svg", base, [
+              svgEl("ellipse", { cx: 78, cy: 86, rx: 50, ry: 16, fill: "#E9DFD2" }),
+              svgEl("path", {
+                class: "anim-pulse",
+                d: "M34 82 C34 62, 50 56, 60 61 C67 45, 89 44, 96 59 C108 55, 122 65, 119 82 C102 89, 54 89, 34 82 Z",
+                fill: "#7FA087"
+              }),
+              svgEl("path", { d: "M48 70 C54 63, 66 63, 71 69", fill: "none", stroke: "#CBE0CE", "stroke-width": 2.6, "stroke-linecap": "round" }),
+              svgEl("circle", { class: "anim-drop", cx: 60, cy: 26, r: 3.2, fill: "#9AB0C1" }),
+              svgEl("circle", { class: "anim-drop-delay", cx: 94, cy: 20, r: 2.6, fill: "#9AB0C1" }),
+              svgEl("circle", { class: "anim-drop", cx: 78, cy: 36, r: 2.3, fill: "#9AB0C1" })
+            ]);
+
+          case "blinds":
+            return svgEl("svg", base, [
+              svgEl("rect", { x: 30, y: 18, width: 96, height: 80, rx: 14, fill: "#F3E8D4", stroke: "#E2D2B8", "stroke-width": 1.2 }),
+              svgEl("g", { class: "anim-pulse" }, [
+                svgEl("polygon", { points: "30,30 126,18 126,38 30,52", fill: "#E8C56B", opacity: "0.42" }),
+                svgEl("polygon", { points: "30,58 126,44 126,64 30,78", fill: "#E8C56B", opacity: "0.34" }),
+                svgEl("polygon", { points: "30,84 126,70 126,88 46,98 30,98", fill: "#D98A6C", opacity: "0.20" })
+              ]),
+              svgEl("line", { x1: 30, y1: 36, x2: 126, y2: 36, stroke: "#FAF6F0", "stroke-width": 4.2 }),
+              svgEl("line", { x1: 30, y1: 58, x2: 126, y2: 58, stroke: "#FAF6F0", "stroke-width": 4.2 }),
+              svgEl("line", { x1: 30, y1: 80, x2: 126, y2: 80, stroke: "#FAF6F0", "stroke-width": 4.2 })
+            ]);
+
+          case "orange":
+            return svgEl("svg", base, [
+              svgEl("ellipse", { cx: 78, cy: 94, rx: 32, ry: 7, fill: "#EAE0D3" }),
+              svgEl("g", { class: "anim-float" }, [
+                svgEl("circle", { cx: 78, cy: 62, r: 30, fill: "#E8B75D" }),
+                svgEl("circle", { cx: 74, cy: 56, r: 24, fill: "#EDC66F", opacity: "0.45" }),
+                svgEl("path", { d: "M78 33 C78 24, 83 20, 88 18", fill: "none", stroke: "#7E6752", "stroke-width": 2.8, "stroke-linecap": "round" }),
+                svgEl("path", { d: "M79 29 C92 22, 106 25, 110 34 C99 41, 86 38, 79 29 Z", fill: "#7FA087" }),
+                svgEl("circle", { cx: 65, cy: 52, r: 3.5, fill: "#FFF8E6", opacity: "0.65" }),
+                svgEl("circle", { cx: 90, cy: 70, r: 1.6, fill: "#C98F36", opacity: "0.5" }),
+                svgEl("circle", { cx: 85, cy: 78, r: 1.4, fill: "#C98F36", opacity: "0.4" })
+              ])
+            ]);
+
+          case "lake":
+            return svgEl("svg", base, [
+              svgEl("path", { d: "M16 68 Q46 54 78 66 Q110 56 140 68 L140 72 L16 72 Z", fill: "#DCE5EB", opacity: "0.7" }),
+              svgEl("path", { class: "anim-drift", d: "M24 54 H104", stroke: "#9AB0C1", "stroke-width": 7, "stroke-linecap": "round", opacity: "0.42" }),
+              svgEl("path", { class: "anim-drift-reverse", d: "M52 40 H130", stroke: "#BACAD6", "stroke-width": 6, "stroke-linecap": "round", opacity: "0.48" }),
+              svgEl("rect", { x: 20, y: 70, width: 116, height: 28, rx: 14, fill: "#CBD8E1", opacity: "0.55" }),
+              svgEl("path", { class: "anim-drift", d: "M34 80 H92", stroke: "#FAF6F0", "stroke-width": 2.4, "stroke-linecap": "round", opacity: "0.8" }),
+              svgEl("path", { class: "anim-drift-reverse", d: "M68 89 H122", stroke: "#FAF6F0", "stroke-width": 2, "stroke-linecap": "round", opacity: "0.65" })
+            ]);
+
+          case "clover":
+            return svgEl("svg", base, [
+              svgEl("path", { d: "M24 94 H132", stroke: "#DED2C3", "stroke-width": 4, "stroke-linecap": "round" }),
+              svgEl("path", { d: "M62 94 L72 90 L86 94", fill: "#FAF6F0" }),
+              svgEl("g", { class: "anim-sway" }, [
+                svgEl("path", { d: "M78 92 Q76 68 78 52", fill: "none", stroke: "#6E9177", "stroke-width": 3, "stroke-linecap": "round" }),
+                svgEl("circle", { cx: 66, cy: 48, r: 12.5, fill: "#7FA087" }),
+                svgEl("circle", { cx: 90, cy: 48, r: 12.5, fill: "#8AA992" }),
+                svgEl("circle", { cx: 78, cy: 33, r: 12.5, fill: "#95B49D" }),
+                svgEl("circle", { cx: 78, cy: 47, r: 3.6, fill: "#FAF6F0", opacity: "0.65" })
+              ])
+            ]);
+
+          case "clothesline":
+            return svgEl("svg", base, [
+              svgEl("path", { d: "M12 24 Q78 36 144 24", fill: "none", stroke: "#A89989", "stroke-width": 2, "stroke-linecap": "round" }),
+              svgEl("g", { class: "anim-sway-top" }, [
+                svgEl("rect", { x: 40, y: 26, width: 32, height: 42, rx: 6, fill: "#E2B4B2", opacity: "0.86" }),
+                svgEl("rect", { x: 52, y: 22, width: 5, height: 9, rx: 2, fill: "#C5A894" })
+              ]),
+              svgEl("g", { class: "anim-sway-top", style: "animation-delay: -1.6s" }, [
+                svgEl("rect", { x: 84, y: 28, width: 36, height: 50, rx: 6, fill: "#F3ECE2", stroke: "#DFD4C6", "stroke-width": 1.2 }),
+                svgEl("rect", { x: 99, y: 24, width: 5, height: 9, rx: 2, fill: "#C5A894" })
+              ]),
+              svgEl("path", { class: "anim-drift", d: "M24 88 Q60 80 96 88", fill: "none", stroke: "#9AB0C1", "stroke-width": 1.8, "stroke-linecap": "round", opacity: "0.55" })
+            ]);
+
+          case "cloud":
+            return svgEl("svg", base, [
+              svgEl("circle", { class: "anim-pulse", cx: 108, cy: 38, r: 16, fill: "#E8C56B", opacity: "0.52" }),
+              svgEl("g", { class: "anim-drift" }, [
+                svgEl("path", {
+                  d: "M34 78 H114 C126 78, 130 62, 118 57 C116 40, 96 34, 84 44 C75 30, 52 34, 48 52 C30 52, 24 72, 34 78 Z",
+                  fill: "#E2B4B2",
+                  opacity: "0.72"
+                })
+              ]),
+              svgEl("g", { class: "anim-drift-reverse" }, [
+                svgEl("path", {
+                  d: "M46 88 H120 C129 88, 132 76, 122 72 C120 60, 106 58, 98 66 C91 58, 76 62, 74 72 C52 72, 42 82, 46 88 Z",
+                  fill: "#9AB0C1",
+                  opacity: "0.55"
+                })
+              ])
+            ]);
+
+          case "pebble":
+          default:
+            return svgEl("svg", base, [
+              svgEl("path", { class: "anim-drift", d: "M18 82 Q52 74 86 82 Q114 88 138 80", fill: "none", stroke: "#9AB0C1", "stroke-width": 2.4, "stroke-linecap": "round", opacity: "0.48" }),
+              svgEl("path", { class: "anim-drift-reverse", d: "M24 94 Q64 88 96 94 Q120 98 134 92", fill: "none", stroke: "#B5C7D4", "stroke-width": 1.8, "stroke-linecap": "round", opacity: "0.45" }),
+              svgEl("g", { class: "anim-float" }, [
+                svgEl("ellipse", { cx: 68, cy: 66, rx: 36, ry: 22, fill: "#D4C6B5" }),
+                svgEl("ellipse", { cx: 63, cy: 60, rx: 22, ry: 9, fill: "#EAE0D4", opacity: "0.55" }),
+                svgEl("ellipse", { cx: 98, cy: 71, rx: 22, ry: 14, fill: "#9AB0C1", opacity: "0.65" }),
+                svgEl("ellipse", { cx: 94, cy: 66, rx: 12, ry: 5, fill: "#DCE6EE", opacity: "0.6" })
+              ])
+            ]);
+        }
+      }
+
+      /* ===== 5. 状态、持久化常量与 DOM 引用 ===== */
+      const STORAGE_KEYS = {
+        history: "exhale_history_v1",
+        prefs: "exhale_prefs_v1"
+      };
+      const MAX_RECORDS = 200;
+      const MOOD_ORDER = ["yellow", "green", "pink", "blue"];
+
+      const state = {
+        view: "home",
+        selectedMood: null,
+        selectedMode: "random",
+        currentCard: null,
+        currentRecordId: null,
+        lastCardId: null,
+        currentFlipChoice: null,
+        isFlipped: false,
+        isMuted: false,
+        activeOverlay: null,
+        previousOverlay: null,
+        matchInfo: null,
+        records: []
+      };
+
+      const dom = {
+        viewHome: document.getElementById("view-home"),
+        viewResult: document.getElementById("view-result"),
+        greetingTitle: document.getElementById("greeting-title"),
+        greetingDesc: document.getElementById("greeting-desc"),
+        thoughtInput: document.getElementById("thought-input"),
+        moodHint: document.getElementById("mood-hint"),
+        moodButtons: Array.from(document.querySelectorAll(".mood-btn")),
+        modeButtons: Array.from(document.querySelectorAll(".mode-btn")),
+        btnDraw: document.getElementById("btn-draw"),
+        btnRedraw: document.getElementById("btn-redraw"),
+        btnNote: document.getElementById("btn-note"),
+        btnBack: document.getElementById("btn-back"),
+        resultContext: document.getElementById("result-context"),
+        resultSlot: document.getElementById("result-slot"),
+        noteBox: document.getElementById("note-box"),
+        noteInput: document.getElementById("note-input"),
+        doneCheckbox: document.getElementById("done-checkbox"),
+        doneCheckLabel: document.getElementById("done-check-label"),
+        saveStatus: document.getElementById("save-status"),
+        btnSound: document.getElementById("btn-sound"),
+        iconSoundOn: document.getElementById("icon-sound-on"),
+        iconSoundOff: document.getElementById("icon-sound-off"),
+        labelSound: document.getElementById("label-sound"),
+        btnRecords: document.getElementById("btn-records"),
+        btnHelp: document.getElementById("btn-help"),
+        btnCloseDrawer: document.getElementById("btn-close-drawer"),
+        btnCloseHelp: document.getElementById("btn-close-help"),
+        btnHelpOk: document.getElementById("btn-help-ok"),
+        btnExport: document.getElementById("btn-export"),
+        btnImport: document.getElementById("btn-import"),
+        btnClear: document.getElementById("btn-clear"),
+        importFile: document.getElementById("import-file"),
+        statsLabel: document.getElementById("stats-label"),
+        statsDots: document.getElementById("stats-dots"),
+        drawerBody: document.getElementById("drawer-body"),
+        scrim: document.getElementById("scrim"),
+        drawer: document.getElementById("records-drawer"),
+        helpModal: document.getElementById("help-modal"),
+        dialogModal: document.getElementById("dialog-modal"),
+        dialogTitle: document.getElementById("dialog-title"),
+        dialogMessage: document.getElementById("dialog-message"),
+        dialogFooter: document.getElementById("dialog-footer"),
+        btnCloseDialog: document.getElementById("btn-close-dialog"),
+        toast: document.getElementById("toast")
+      };
+
+      let toastTimer = null;
+      let saveStatusTimer = null;
+      let breathTimer = null;
+      let exhaleTimer = null;
+
+      function clearBreathTimer() {
+        if (breathTimer) {
+          window.clearTimeout(breathTimer);
+          breathTimer = null;
+        }
+        if (exhaleTimer) {
+          window.clearTimeout(exhaleTimer);
+          exhaleTimer = null;
+        }
+      }
+
+      function showToast(message) {
+        dom.toast.textContent = message;
+        dom.toast.classList.add("is-visible");
+        if (toastTimer) {
+          window.clearTimeout(toastTimer);
+        }
+        toastTimer = window.setTimeout(function () {
+          dom.toast.classList.remove("is-visible");
+        }, 2400);
+      }
+
+      function flashSaveStatus() {
+        dom.saveStatus.classList.add("is-visible");
+        if (saveStatusTimer) {
+          window.clearTimeout(saveStatusTimer);
+        }
+        saveStatusTimer = window.setTimeout(function () {
+          dom.saveStatus.classList.remove("is-visible");
+        }, 1600);
+      }
+
+      /* ===== 5b. 时段问候语（早/午/晚/深夜 22:00 后更温柔） ===== */
+      function updateGreeting() {
+        const hour = new Date().getHours();
+        let title = "嗨，先慢半拍。";
+        let desc = "不用急着把事情想清楚，写下一句，或点个颜色，抽张小卡陪你喘口气。";
+
+        if (hour >= 5 && hour < 12) {
+          title = "早安，先慢半拍。";
+          desc = "新的一天不用一下子全想明白，写一句，或点个颜色，抽张小卡陪你开个头。";
+        } else if (hour >= 12 && hour < 18) {
+          title = "午后好，歇口气。";
+          desc = "忙了一阵子，脑子有点胀的话，写下一句，先给自己留一小片空白。";
+        } else if (hour >= 18 && hour < 22) {
+          title = "晚上好，辛苦了。";
+          desc = "白天的事可以慢慢放下来，写一句，或点个颜色，抽张小卡陪你松松肩。";
+        } else {
+          title = "夜深了，还醒着呀。";
+          desc = "不用急着把一切都想清楚，今晚就先允许自己轻轻靠一会儿。";
+        }
+
+        dom.greetingTitle.textContent = title;
+        dom.greetingDesc.textContent = desc;
+      }
+
+      /* ===== 5c. localStorage 持久化、校验与导入导出 ===== */
+      function findCardById(cardId) {
+        return CARDS.find(function (c) { return c.id === cardId; }) || null;
+      }
+
+      function sanitizeRecord(raw) {
+        if (!raw || typeof raw !== "object") {
+          return null;
+        }
+        const validModes = ["specimen", "pause", "flip"];
+        const matchedCard = typeof raw.cardId === "string" ? findCardById(raw.cardId) : null;
+        const mode = validModes.indexOf(raw.mode) !== -1
+          ? raw.mode
+          : (matchedCard ? matchedCard.mode : null);
+        const cardTitle = typeof raw.cardTitle === "string" && raw.cardTitle.trim()
+          ? raw.cardTitle.trim().slice(0, 80)
+          : (matchedCard ? matchedCard.title : "");
+        const cardId = typeof raw.cardId === "string" && raw.cardId.trim()
+          ? raw.cardId.trim().slice(0, 60)
+          : (matchedCard ? matchedCard.id : "");
+
+        if (!mode || !cardTitle) {
+          return null;
+        }
+
+        let ts = Number(raw.timestamp);
+        if (!Number.isFinite(ts) || ts <= 0) {
+          const parsed = typeof raw.timestamp === "string" ? Date.parse(raw.timestamp) : NaN;
+          ts = Number.isFinite(parsed) && parsed > 0 ? parsed : Date.now();
+        }
+
+        const mood = MOODS[raw.mood] ? raw.mood : null;
+        const tags = Array.isArray(raw.cardTags)
+          ? raw.cardTags.filter(function (t) { return Boolean(MOODS[t]); })
+          : (matchedCard ? matchedCard.tags.slice() : []);
+
+        const id = typeof raw.id === "string" && raw.id.trim()
+          ? raw.id.trim().slice(0, 80)
+          : "rec-" + ts + "-" + (cardId || mode);
+
+        const flipChoice = raw.flipChoice === "A" || raw.flipChoice === "B" ? raw.flipChoice : null;
+
+        return {
+          id: id,
+          timestamp: ts,
+          inputText: typeof raw.inputText === "string" ? raw.inputText.trim().slice(0, 120) : "",
+          mood: mood,
+          mode: mode,
+          cardId: cardId,
+          cardTitle: cardTitle,
+          cardTags: tags,
+          note: typeof raw.note === "string" ? raw.note.slice(0, 200) : "",
+          done: Boolean(raw.done),
+          flipChoice: flipChoice
+        };
+      }
+
+      function normalizeRecords(list) {
+        const cleaned = [];
+        const seen = new Set();
+        list.forEach(function (item) {
+          const rec = sanitizeRecord(item);
+          if (!rec) {
+            return;
+          }
+          const key = rec.id;
+          if (!seen.has(key)) {
+            seen.add(key);
+            cleaned.push(rec);
+          }
+        });
+        cleaned.sort(function (a, b) {
+          return b.timestamp - a.timestamp;
+        });
+        return cleaned.slice(0, MAX_RECORDS);
+      }
+
+      function loadPrefs() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEYS.prefs);
+          if (!raw) {
+            return;
+          }
+          const prefs = JSON.parse(raw);
+          if (prefs && typeof prefs.isMuted === "boolean") {
+            state.isMuted = prefs.isMuted;
+          }
+        } catch (err) {
+          // 忽略受限环境或异常数据
+        }
+      }
+
+      function savePrefs() {
+        try {
+          window.localStorage.setItem(STORAGE_KEYS.prefs, JSON.stringify({ isMuted: state.isMuted }));
+        } catch (err) {
+          // 忽略存储配额等异常
+        }
+      }
+
+      function loadRecords() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEYS.history);
+          if (!raw) {
+            state.records = [];
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.records = normalizeRecords(parsed);
+          } else {
+            state.records = [];
+          }
+        } catch (err) {
+          state.records = [];
+        }
+      }
+
+      function saveRecords() {
+        try {
+          window.localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(state.records));
+        } catch (err) {
+          showToast("这里暂时没法保存记录，在浏览器或桌面版打开就行");
+        }
+      }
+
+      function applySoundUi() {
+        dom.btnSound.setAttribute("aria-pressed", state.isMuted ? "true" : "false");
+        dom.iconSoundOn.classList.toggle("hidden", state.isMuted);
+        dom.iconSoundOff.classList.toggle("hidden", !state.isMuted);
+        dom.labelSound.textContent = state.isMuted ? "已静音" : "声音开";
+      }
+
+      function syncNoteControls(record) {
+        if (!record) {
+          dom.noteInput.value = "";
+          dom.doneCheckbox.checked = false;
+          dom.doneCheckLabel.classList.remove("is-checked");
+          dom.doneCheckLabel.classList.add("hidden");
+          return;
+        }
+        dom.noteInput.value = record.note || "";
+        const isFlip = record.mode === "flip";
+        dom.doneCheckLabel.classList.toggle("hidden", !isFlip);
+        dom.doneCheckbox.checked = isFlip ? Boolean(record.done) : false;
+        dom.doneCheckLabel.classList.toggle("is-checked", isFlip && Boolean(record.done));
+      }
+
+      function createDrawRecord(card) {
+        const ts = Date.now();
+        const rand = Math.random().toString(36).slice(2, 7);
+        const rec = {
+          id: "rec-" + ts + "-" + rand,
+          timestamp: ts,
+          inputText: dom.thoughtInput.value.trim().slice(0, 120),
+          mood: state.selectedMood,
+          mode: card.mode,
+          cardId: card.id,
+          cardTitle: card.title,
+          cardTags: card.tags.slice(),
+          note: "",
+          done: false,
+          flipChoice: null
+        };
+        state.records.unshift(rec);
+        if (state.records.length > MAX_RECORDS) {
+          state.records = state.records.slice(0, MAX_RECORDS);
+        }
+        state.currentRecordId = rec.id;
+        saveRecords();
+        syncNoteControls(rec);
+        return rec;
+      }
+
+      function getCurrentRecord() {
+        if (!state.currentRecordId) {
+          return null;
+        }
+        return state.records.find(function (r) { return r.id === state.currentRecordId; }) || null;
+      }
+
+      function formatRecordTime(ts) {
+        const d = new Date(ts);
+        const now = new Date();
+        const pad = function (n) { return String(n).padStart(2, "0"); };
+        const hm = pad(d.getHours()) + ":" + pad(d.getMinutes());
+        if (d.getFullYear() === now.getFullYear()) {
+          return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + hm;
+        }
+        return d.getFullYear() + "/" + pad(d.getMonth() + 1) + "/" + pad(d.getDate()) + " " + hm;
+      }
+
+      function renderStats() {
+        const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+        const counts = { yellow: 0, green: 0, pink: 0, blue: 0 };
+        let total = 0;
+
+        state.records.forEach(function (rec) {
+          if (rec.timestamp < cutoff) {
+            return;
+          }
+          total += 1;
+          let moodKey = rec.mood;
+          if (!moodKey && rec.cardTags && rec.cardTags.length > 0) {
+            moodKey = rec.cardTags[0];
+          }
+          if (!moodKey) {
+            const card = findCardById(rec.cardId);
+            if (card && card.tags.length > 0) {
+              moodKey = card.tags[0];
+            }
+          }
+          if (moodKey && Object.prototype.hasOwnProperty.call(counts, moodKey)) {
+            counts[moodKey] += 1;
+          }
+        });
+
+        dom.statsLabel.textContent = total > 0 ? "这 7 天 · " + total + " 次" : "这 7 天的心情色盘";
+        dom.statsDots.innerHTML = "";
+        MOOD_ORDER.forEach(function (key) {
+          const item = document.createElement("span");
+          item.className = "stat-item";
+          item.setAttribute("title", MOODS[key].label + "：" + counts[key] + " 次");
+          item.setAttribute("data-stat-mood", key);
+
+          const dot = document.createElement("span");
+          dot.className = "stat-dot";
+          dot.style.backgroundColor = MOODS[key].color;
+
+          const countEl = document.createElement("span");
+          countEl.textContent = String(counts[key]);
+
+          item.appendChild(dot);
+          item.appendChild(countEl);
+          dom.statsDots.appendChild(item);
+        });
+      }
+
+      function renderRecordsDrawer() {
+        renderStats();
+        dom.drawerBody.innerHTML = "";
+
+        if (state.records.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "drawer-empty";
+
+          const circle = document.createElement("div");
+          circle.className = "empty-circle";
+          circle.setAttribute("aria-hidden", "true");
+          circle.appendChild(svgEl("svg", {
+            width: 24,
+            height: 24,
+            viewBox: "0 0 24 24",
+            fill: "none",
+            stroke: "currentColor",
+            "stroke-width": 1.6,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }, [
+            svgEl("path", { d: "M5 19c2-6 7-11 14-14-2 8-7 13-14 14z" }),
+            svgEl("path", { d: "M9 15l4-4" })
+          ]));
+
+          const title = document.createElement("p");
+          title.className = "drawer-empty-title";
+          title.textContent = "这里还空空的";
+
+          const desc = document.createElement("p");
+          desc.className = "drawer-empty-desc";
+          desc.textContent = "抽一张小卡后，它和你随手写下的那句话，都会安静地留在这里。";
+
+          empty.appendChild(circle);
+          empty.appendChild(title);
+          empty.appendChild(desc);
+          dom.drawerBody.appendChild(empty);
+          return;
+        }
+
+        state.records.forEach(function (rec) {
+          const item = document.createElement("article");
+          item.className = "record-item";
+          item.setAttribute("data-record-id", rec.id);
+
+          const top = document.createElement("div");
+          top.className = "record-top";
+
+          const time = document.createElement("span");
+          time.className = "record-time";
+          time.textContent = formatRecordTime(rec.timestamp);
+
+          const mode = document.createElement("span");
+          mode.className = "record-mode";
+          mode.textContent = MODE_LABELS[rec.mode] || rec.mode;
+
+          top.appendChild(time);
+          top.appendChild(mode);
+          item.appendChild(top);
+
+          const title = document.createElement("h3");
+          title.className = "record-title";
+          title.textContent = rec.cardTitle;
+          item.appendChild(title);
+
+          if (rec.mood || rec.inputText || rec.flipChoice) {
+            const trigger = document.createElement("div");
+            trigger.className = "record-trigger";
+
+            if (rec.mood && MOODS[rec.mood]) {
+              const chip = document.createElement("span");
+              chip.className = "record-mood-chip";
+              const dot = document.createElement("span");
+              dot.className = "context-dot";
+              dot.style.backgroundColor = MOODS[rec.mood].color;
+              const label = document.createElement("span");
+              label.textContent = MOODS[rec.mood].label;
+              chip.appendChild(dot);
+              chip.appendChild(label);
+              trigger.appendChild(chip);
+            }
+
+            if (rec.inputText) {
+              const quote = document.createElement("span");
+              quote.textContent = "“" + rec.inputText + "”";
+              trigger.appendChild(quote);
+            }
+
+            if (rec.flipChoice) {
+              const opt = document.createElement("span");
+              opt.className = "record-mood-chip";
+              opt.textContent = "选了 " + rec.flipChoice;
+              trigger.appendChild(opt);
+            }
+
+            item.appendChild(trigger);
+          }
+
+          if (rec.note) {
+            const note = document.createElement("p");
+            note.className = "record-note";
+            note.textContent = rec.note;
+            item.appendChild(note);
+          }
+
+          if (rec.mode === "flip") {
+            const footer = document.createElement("div");
+            footer.className = "record-footer";
+
+            const doneLabel = document.createElement("label");
+            doneLabel.className = "record-done-toggle" + (rec.done ? " is-done" : "");
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = Boolean(rec.done);
+            cb.addEventListener("change", function () {
+              rec.done = cb.checked;
+              doneLabel.classList.toggle("is-done", rec.done);
+              doneText.textContent = rec.done ? "已试过小动作" : "试过小动作了吗";
+              saveRecords();
+              if (state.currentRecordId === rec.id) {
+                syncNoteControls(rec);
+              }
+            });
+            const doneText = document.createElement("span");
+            doneText.textContent = rec.done ? "已试过小动作" : "试过小动作了吗";
+
+            doneLabel.appendChild(cb);
+            doneLabel.appendChild(doneText);
+            footer.appendChild(doneLabel);
+            item.appendChild(footer);
+          }
+
+          dom.drawerBody.appendChild(item);
+        });
+      }
+
+      function exportRecordsJson() {
+        const d = new Date();
+        const pad = function (n) { return String(n).padStart(2, "0"); };
+        const ymd = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+        const filename = "exhale-history-" + ymd + ".json";
+
+        const payload = {
+          app: "Exhale",
+          version: 1,
+          exportedAt: d.toISOString(),
+          prefs: { isMuted: state.isMuted },
+          records: state.records
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 500);
+
+        showToast("备份存好了，随时可以找回来");
+      }
+
+      function openDialog(options) {
+        state.previousOverlay = state.activeOverlay === "drawer" ? "drawer" : null;
+        dom.dialogTitle.textContent = options.title || "提示";
+        dom.dialogMessage.textContent = options.message || "";
+        dom.dialogFooter.innerHTML = "";
+
+        if (options.cancelLabel) {
+          const cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className = "action-btn action-btn-secondary";
+          cancelBtn.textContent = options.cancelLabel;
+          cancelBtn.addEventListener("click", closeDialog);
+          dom.dialogFooter.appendChild(cancelBtn);
+        }
+
+        const confirmBtn = document.createElement("button");
+        confirmBtn.type = "button";
+        confirmBtn.className = options.danger ? "danger-btn" : "action-btn action-btn-primary";
+        confirmBtn.textContent = options.confirmLabel || "知道了";
+        confirmBtn.addEventListener("click", function () {
+          const onConfirm = options.onConfirm;
+          closeDialog();
+          if (onConfirm) {
+            onConfirm();
+          }
+        });
+        dom.dialogFooter.appendChild(confirmBtn);
+
+        dom.scrim.classList.add("is-open");
+        dom.scrim.setAttribute("aria-hidden", "false");
+        dom.dialogModal.classList.add("is-open");
+        dom.dialogModal.setAttribute("aria-hidden", "false");
+        state.activeOverlay = "dialog";
+      }
+
+      function closeDialog() {
+        dom.dialogModal.classList.remove("is-open");
+        dom.dialogModal.setAttribute("aria-hidden", "true");
+        if (state.previousOverlay === "drawer") {
+          state.activeOverlay = "drawer";
+          state.previousOverlay = null;
+          dom.scrim.classList.add("is-open");
+          dom.scrim.setAttribute("aria-hidden", "false");
+        } else {
+          state.activeOverlay = null;
+          state.previousOverlay = null;
+          dom.scrim.classList.remove("is-open");
+          dom.scrim.setAttribute("aria-hidden", "true");
+        }
+      }
+
+      function importRecordsFromText(text) {
+        let parsed;
+        try {
+          parsed = JSON.parse(text);
+        } catch (err) {
+          openDialog({
+            title: "没法打开这个文件",
+            message: "好像不是这里的备份文件，原来的记录都好好留着。",
+            confirmLabel: "知道了"
+          });
+          return;
+        }
+
+        let rawList = null;
+        if (Array.isArray(parsed)) {
+          rawList = parsed;
+        } else if (parsed && typeof parsed === "object" && Array.isArray(parsed.records)) {
+          rawList = parsed.records;
+        }
+
+        if (!rawList) {
+          openDialog({
+            title: "没找到记录",
+            message: "这个文件里没有能读到的内容，选以前从《松口气》导出的备份就好。",
+            confirmLabel: "知道了"
+          });
+          return;
+        }
+
+        const existingIds = new Set(state.records.map(function (r) { return r.id; }));
+        const existingFingerprints = new Set(state.records.map(function (r) {
+          return r.timestamp + "|" + r.cardId + "|" + r.mode;
+        }));
+
+        let addedCount = 0;
+        let skippedDupCount = 0;
+        let invalidCount = 0;
+        const merged = state.records.slice();
+
+        rawList.forEach(function (entry) {
+          const rec = sanitizeRecord(entry);
+          if (!rec) {
+            invalidCount += 1;
+            return;
+          }
+          const fp = rec.timestamp + "|" + rec.cardId + "|" + rec.mode;
+          if (existingIds.has(rec.id) || existingFingerprints.has(fp)) {
+            skippedDupCount += 1;
+            return;
+          }
+          existingIds.add(rec.id);
+          existingFingerprints.add(fp);
+          merged.push(rec);
+          addedCount += 1;
+        });
+
+        merged.sort(function (a, b) {
+          return b.timestamp - a.timestamp;
+        });
+        state.records = merged.slice(0, MAX_RECORDS);
+        saveRecords();
+
+        const currentRec = getCurrentRecord();
+        if (currentRec) {
+          syncNoteControls(currentRec);
+        }
+        renderRecordsDrawer();
+
+        let msg = "新收进来 " + addedCount + " 条";
+        if (skippedDupCount > 0) {
+          msg += "，原本就有的 " + skippedDupCount + " 条没有重复放";
+        }
+        if (invalidCount > 0) {
+          msg += "，有 " + invalidCount + " 条没读出来，已经跳过";
+        }
+        msg += "。";
+
+        openDialog({
+          title: "放回来了",
+          message: msg,
+          confirmLabel: "好的"
+        });
+      }
+
+      function handleImportFileChange(event) {
+        const file = event.target.files && event.target.files[0];
+        event.target.value = "";
+        if (!file) {
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          importRecordsFromText(String(reader.result || ""));
+        };
+        reader.onerror = function () {
+          openDialog({
+            title: "没读出来",
+            message: "文件可能有点损坏，换一份备份再试试吧。",
+            confirmLabel: "知道了"
+          });
+        };
+        reader.readAsText(file, "utf-8");
+      }
+
+      function promptClearRecords() {
+        if (state.records.length === 0) {
+          showToast("这里本来就是空的呀");
+          return;
+        }
+        openDialog({
+          title: "要全部清掉吗？",
+          message: "这会把留在这里的 " + state.records.length + " 条记录和感受都删掉，清完就找不回来啦。如果想留个念想，可以先点「导出备份」。",
+          cancelLabel: "先留着",
+          confirmLabel: "确定清掉",
+          danger: true,
+          onConfirm: function () {
+            state.records = [];
+            state.currentRecordId = null;
+            saveRecords();
+            syncNoteControls(null);
+            renderRecordsDrawer();
+            showToast("都清干净了");
+          }
+        });
+      }
+
+      /* ===== 6. 本地关键词匹配 + 脆弱情绪温柔保护 + 防连续重复 ===== */
+      function analyzeInput(text, selectedMood) {
+        const clean = (text || "").trim();
+        const tagHits = { yellow: 0, green: 0, pink: 0, blue: 0 };
+        const matchedKeywords = [];
+
+        if (clean) {
+          Object.keys(MOODS).forEach(function (moodKey) {
+            MOODS[moodKey].keywords.forEach(function (kw) {
+              if (clean.indexOf(kw) !== -1) {
+                tagHits[moodKey] += 1;
+                if (matchedKeywords.indexOf(kw) === -1) {
+                  matchedKeywords.push(kw);
+                }
+              }
+            });
+          });
+        }
+
+        const vulnerableHits = clean
+          ? VULNERABLE_KEYWORDS.filter(function (kw) {
+              return clean.indexOf(kw) !== -1;
+            })
+          : [];
+
+        return {
+          text: clean,
+          selectedMood: selectedMood,
+          tagHits: tagHits,
+          matchedKeywords: matchedKeywords,
+          isVulnerable: vulnerableHits.length > 0,
+          vulnerableHits: vulnerableHits
+        };
+      }
+
+      function drawNextCard() {
+        const info = analyzeInput(dom.thoughtInput.value, state.selectedMood);
+        state.matchInfo = info;
+
+        let pool = state.selectedMode === "random"
+          ? CARDS.slice()
+          : CARDS.filter(function (c) { return c.mode === state.selectedMode; });
+
+        // 脆弱/难过词保护：避开偏效率提醒的卡片（如关于拖延、关于目标感、关于完美主义）
+        if (info.isVulnerable) {
+          const gentleOnly = pool.filter(function (c) {
+            return c.tone !== "efficiency";
+          });
+          if (gentleOnly.length > 0) {
+            pool = gentleOnly;
+          }
+        }
+
+        // 防连续重复
+        if (state.lastCardId && pool.length > 1) {
+          pool = pool.filter(function (c) {
+            return c.id !== state.lastCardId;
+          });
+        }
+
+        // 轻量权重打分：优先色块 & 关键词命中；脆弱时优先温柔接住的卡片
+        let bestScore = -Infinity;
+        const scored = pool.map(function (card) {
+          let score = 0;
+          if (info.selectedMood && card.tags.indexOf(info.selectedMood) !== -1) {
+            score += 4;
+          }
+          card.tags.forEach(function (tag) {
+            score += (info.tagHits[tag] || 0) * 2;
+          });
+          if (info.isVulnerable) {
+            if (card.mode === "specimen" || card.mode === "pause") {
+              score += 3;
+            } else if (card.tone === "gentle") {
+              score += 2;
+            }
+          }
+          if (score > bestScore) {
+            bestScore = score;
+          }
+          return { card: card, score: score };
+        });
+
+        const topTier = scored
+          .filter(function (item) {
+            return item.score === bestScore;
+          })
+          .map(function (item) {
+            return item.card;
+          });
+
+        const picked = topTier[Math.floor(Math.random() * topTier.length)];
+        state.lastCardId = picked.id;
+        state.currentCard = picked;
+        return picked;
+      }
+
+      /* ===== 7. 渲染结果视图与 3 种专属互动 ===== */
+      function renderContext() {
+        dom.resultContext.innerHTML = "";
+
+        const modePill = document.createElement("span");
+        modePill.className = "context-pill";
+        modePill.textContent = MODE_LABELS[state.selectedMode];
+        dom.resultContext.appendChild(modePill);
+
+        if (state.selectedMood && MOODS[state.selectedMood]) {
+          const moodInfo = MOODS[state.selectedMood];
+          const moodPill = document.createElement("span");
+          moodPill.className = "context-pill";
+          const dot = document.createElement("span");
+          dot.className = "context-dot";
+          dot.style.backgroundColor = moodInfo.color;
+          moodPill.appendChild(dot);
+          const text = document.createElement("span");
+          text.textContent = moodInfo.label;
+          moodPill.appendChild(text);
+          dom.resultContext.appendChild(moodPill);
+        }
+
+        const thought = dom.thoughtInput.value.trim();
+        if (thought) {
+          const quote = document.createElement("span");
+          quote.className = "context-quote";
+          quote.textContent = "“" + thought + "”";
+          dom.resultContext.appendChild(quote);
+        }
+      }
+
+      function createTagDots(tags) {
+        const wrap = document.createElement("div");
+        wrap.className = "card-tags";
+        wrap.setAttribute("aria-hidden", "true");
+        (tags || []).forEach(function (t) {
+          if (MOODS[t]) {
+            const dot = document.createElement("span");
+            dot.className = "tag-dot";
+            dot.style.backgroundColor = MOODS[t].color;
+            wrap.appendChild(dot);
+          }
+        });
+        return wrap;
+      }
+
+      function startBreathingCycle(card, elements, playSound) {
+        clearBreathTimer();
+
+        elements.card.setAttribute("data-breath-state", "breathing");
+        elements.core.textContent = "吸气";
+        elements.phrase.classList.remove("is-revealed");
+        elements.halo.classList.remove("is-breathing", "is-settled");
+        elements.border.classList.remove("is-breathing");
+        void elements.halo.offsetWidth;
+        elements.halo.classList.add("is-breathing");
+        elements.border.classList.add("is-breathing");
+
+        if (playSound) {
+          SoundEngine.play(card.sound);
+          elements.soundHint.textContent = state.isMuted
+            ? "已静音"
+            : SOUND_LABELS[card.sound];
+        }
+
+        exhaleTimer = window.setTimeout(function () {
+          elements.core.textContent = "呼气";
+          exhaleTimer = null;
+        }, 1850);
+
+        breathTimer = window.setTimeout(function () {
+          clearBreathTimer();
+          elements.halo.classList.remove("is-breathing");
+          elements.halo.classList.add("is-settled");
+          elements.border.classList.remove("is-breathing");
+          elements.core.textContent = "好了";
+          elements.phrase.classList.add("is-revealed");
+          elements.card.setAttribute("data-breath-state", "done");
+        }, 4000);
+      }
+
+      function renderCard(card) {
+        clearBreathTimer();
+        dom.resultSlot.innerHTML = "";
+
+        if (card.mode === "specimen") {
+          const el = document.createElement("article");
+          el.className = "result-card";
+          el.setAttribute("data-card-id", card.id);
+          el.setAttribute("data-card-mode", card.mode);
+
+          const badge = document.createElement("span");
+          badge.className = "card-badge mode-specimen";
+          badge.textContent = "万物标本";
+          el.appendChild(badge);
+          el.appendChild(createTagDots(card.tags));
+
+          const art = document.createElement("div");
+          art.className = "specimen-art";
+          art.appendChild(createSpecimenSvg(card.art));
+          el.appendChild(art);
+
+          const title = document.createElement("h2");
+          title.className = "card-title";
+          title.textContent = card.title;
+          el.appendChild(title);
+
+          const metaphor = document.createElement("p");
+          metaphor.className = "card-metaphor";
+          metaphor.textContent = card.metaphor;
+          el.appendChild(metaphor);
+
+          const question = document.createElement("p");
+          question.className = "card-question";
+          question.textContent = card.question;
+          el.appendChild(question);
+
+          dom.resultSlot.appendChild(el);
+        } else if (card.mode === "pause") {
+          const el = document.createElement("article");
+          el.className = "result-card";
+          el.setAttribute("data-card-id", card.id);
+          el.setAttribute("data-card-mode", card.mode);
+          el.setAttribute("data-sound", card.sound);
+
+          const badge = document.createElement("span");
+          badge.className = "card-badge mode-pause";
+          badge.textContent = "一拍即停";
+          el.appendChild(badge);
+          el.appendChild(createTagDots(card.tags));
+
+          const stage = document.createElement("div");
+          stage.className = "pause-stage";
+
+          const ringWrap = document.createElement("div");
+          ringWrap.className = "pause-ring-wrap";
+          ringWrap.setAttribute("aria-hidden", "true");
+
+          const halo = document.createElement("div");
+          halo.className = "pause-halo";
+          const border = document.createElement("div");
+          border.className = "pause-ring-border";
+          const core = document.createElement("div");
+          core.className = "pause-ring-core";
+          core.textContent = "吸气";
+          ringWrap.appendChild(halo);
+          ringWrap.appendChild(border);
+          ringWrap.appendChild(core);
+          stage.appendChild(ringWrap);
+
+          const phrase = document.createElement("h2");
+          phrase.className = "pause-phrase";
+          phrase.textContent = card.title;
+          stage.appendChild(phrase);
+
+          const meta = document.createElement("p");
+          meta.className = "pause-meta";
+          const soundHint = document.createElement("span");
+          soundHint.textContent = state.isMuted
+            ? "已静音"
+            : SOUND_LABELS[card.sound];
+
+          const replayBtn = document.createElement("button");
+          replayBtn.type = "button";
+          replayBtn.className = "replay-btn";
+          replayBtn.textContent = "再呼吸一次";
+          replayBtn.addEventListener("click", function () {
+            startBreathingCycle(card, elements, true);
+          });
+
+          meta.appendChild(soundHint);
+          meta.appendChild(replayBtn);
+          stage.appendChild(meta);
+
+          el.appendChild(stage);
+          dom.resultSlot.appendChild(el);
+
+          const elements = {
+            card: el,
+            halo: halo,
+            border: border,
+            core: core,
+            phrase: phrase,
+            soundHint: soundHint
+          };
+
+          startBreathingCycle(card, elements, true);
+        } else if (card.mode === "flip") {
+          state.currentFlipChoice = null;
+          state.isFlipped = false;
+
+          const scene = document.createElement("div");
+          scene.className = "flip-scene";
+          scene.setAttribute("data-card-id", card.id);
+          scene.setAttribute("data-card-mode", card.mode);
+          scene.setAttribute("data-flipped", "false");
+
+          const inner = document.createElement("div");
+          inner.className = "flip-inner";
+
+          // Front face
+          const front = document.createElement("article");
+          front.className = "flip-face flip-face-front";
+
+          const frontBadge = document.createElement("span");
+          frontBadge.className = "card-badge mode-flip";
+          frontBadge.textContent = "翻面纸条";
+          front.appendChild(frontBadge);
+          front.appendChild(createTagDots(card.tags));
+
+          const frontTitle = document.createElement("h2");
+          frontTitle.className = "card-title";
+          frontTitle.textContent = card.title;
+          front.appendChild(frontTitle);
+
+          const prompt = document.createElement("p");
+          prompt.className = "flip-prompt";
+          prompt.textContent = card.prompt;
+          front.appendChild(prompt);
+
+          const optionsWrap = document.createElement("div");
+          optionsWrap.className = "flip-options";
+
+          // Back face
+          const back = document.createElement("article");
+          back.className = "flip-face flip-face-back";
+          back.setAttribute("aria-hidden", "true");
+
+          const backBadge = document.createElement("span");
+          backBadge.className = "card-badge mode-flip";
+          backBadge.textContent = "另一面 · " + card.title;
+          back.appendChild(backBadge);
+
+          const pickedPill = document.createElement("span");
+          pickedPill.className = "flip-picked-pill";
+          back.appendChild(pickedPill);
+
+          const replyText = document.createElement("p");
+          replyText.className = "flip-reply-text";
+          back.appendChild(replyText);
+
+          const actionBox = document.createElement("div");
+          actionBox.className = "flip-action-box";
+          const actionLabel = document.createElement("span");
+          actionLabel.className = "flip-action-label";
+          actionLabel.textContent = "10 分钟小动作";
+          const actionBody = document.createElement("span");
+          actionBox.appendChild(actionLabel);
+          actionBox.appendChild(actionBody);
+          back.appendChild(actionBox);
+
+          const backControls = document.createElement("div");
+          backControls.className = "flip-back-controls";
+
+          const otherBtn = document.createElement("button");
+          otherBtn.type = "button";
+          otherBtn.className = "replay-btn";
+          otherBtn.textContent = "看看另一个选项";
+
+          const flipBackBtn = document.createElement("button");
+          flipBackBtn.type = "button";
+          flipBackBtn.className = "replay-btn";
+          flipBackBtn.textContent = "翻回题面";
+
+          backControls.appendChild(otherBtn);
+          backControls.appendChild(flipBackBtn);
+          back.appendChild(backControls);
+
+          function populateBack(optKey) {
+            const opt = card.options.find(function (o) { return o.key === optKey; });
+            if (!opt) {
+              return;
+            }
+            state.currentFlipChoice = optKey;
+            pickedPill.textContent = opt.key + ". " + opt.label;
+            replyText.textContent = opt.reply;
+            actionBody.textContent = opt.action;
+            back.setAttribute("data-choice", opt.key);
+          }
+
+          function flipTo(isBack) {
+            state.isFlipped = isBack;
+            inner.classList.toggle("is-flipped", isBack);
+            scene.setAttribute("data-flipped", isBack ? "true" : "false");
+            front.setAttribute("aria-hidden", isBack ? "true" : "false");
+            back.setAttribute("aria-hidden", isBack ? "false" : "true");
+          }
+
+          card.options.forEach(function (opt) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "flip-choice";
+            btn.setAttribute("data-choice-btn", opt.key);
+
+            const keySpan = document.createElement("span");
+            keySpan.className = "choice-key";
+            keySpan.textContent = opt.key;
+
+            const labelSpan = document.createElement("span");
+            labelSpan.textContent = opt.label;
+
+            btn.appendChild(keySpan);
+            btn.appendChild(labelSpan);
+
+            btn.addEventListener("click", function () {
+              populateBack(opt.key);
+              flipTo(true);
+              const rec = getCurrentRecord();
+              if (rec) {
+                rec.flipChoice = opt.key;
+                saveRecords();
+              }
+            });
+
+            optionsWrap.appendChild(btn);
+          });
+
+          otherBtn.addEventListener("click", function () {
+            const nextKey = state.currentFlipChoice === "A" ? "B" : "A";
+            flipTo(false);
+            window.setTimeout(function () {
+              populateBack(nextKey);
+              flipTo(true);
+            }, 240);
+          });
+
+          flipBackBtn.addEventListener("click", function () {
+            flipTo(false);
+          });
+
+          front.appendChild(optionsWrap);
+          inner.appendChild(front);
+          inner.appendChild(back);
+          scene.appendChild(inner);
+          dom.resultSlot.appendChild(scene);
+        }
+      }
+
+      /* ===== 8. 视图切换与事件绑定 ===== */
+      function switchView(targetView) {
+        const fromEl = state.view === "home" ? dom.viewHome : dom.viewResult;
+        const toEl = targetView === "home" ? dom.viewHome : dom.viewResult;
+        if (fromEl === toEl) {
+          return;
+        }
+        state.view = targetView;
+        fromEl.classList.add("is-leaving");
+        window.setTimeout(function () {
+          fromEl.classList.add("hidden");
+          fromEl.classList.remove("is-leaving");
+          toEl.classList.remove("hidden");
+        }, 180);
+      }
+
+      function handleDraw() {
+        // 用户手势内先解锁 AudioContext（若未静音）
+        if (!state.isMuted) {
+          SoundEngine.ensureContext();
+        }
+        const card = drawNextCard();
+        createDrawRecord(card);
+        renderContext();
+        renderCard(card);
+        switchView("result");
+      }
+
+      function handleRedraw() {
+        if (!state.isMuted) {
+          SoundEngine.ensureContext();
+        }
+        const nextCard = drawNextCard();
+        createDrawRecord(nextCard);
+        dom.resultSlot.classList.add("is-refreshing");
+        window.setTimeout(function () {
+          renderContext();
+          renderCard(nextCard);
+          dom.resultSlot.classList.remove("is-refreshing");
+        }, 160);
+      }
+
+      function handleBack() {
+        clearBreathTimer();
+        state.currentFlipChoice = null;
+        state.isFlipped = false;
+        state.matchInfo = null;
+        state.currentRecordId = null;
+        syncNoteControls(null);
+        dom.thoughtInput.value = "";
+        setMood(null);
+        updateGreeting();
+        switchView("home");
+      }
+
+      function setMood(moodKey) {
+        state.selectedMood = state.selectedMood === moodKey ? null : moodKey;
+        dom.moodButtons.forEach(function (btn) {
+          const isActive = btn.dataset.mood === state.selectedMood;
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+        dom.moodHint.textContent = state.selectedMood
+          ? MOODS[state.selectedMood].label
+          : "随手点一个就好";
+      }
+
+      function setMode(modeKey) {
+        state.selectedMode = modeKey;
+        dom.modeButtons.forEach(function (btn) {
+          const isActive = btn.dataset.mode === modeKey;
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+      }
+
+      function openOverlay(type) {
+        closeOverlay();
+        state.activeOverlay = type;
+        dom.scrim.classList.add("is-open");
+        dom.scrim.setAttribute("aria-hidden", "false");
+
+        if (type === "drawer") {
+          renderRecordsDrawer();
+          dom.drawer.classList.add("is-open");
+          dom.drawer.setAttribute("aria-hidden", "false");
+          dom.btnRecords.setAttribute("aria-expanded", "true");
+        } else if (type === "help") {
+          dom.helpModal.classList.add("is-open");
+          dom.helpModal.setAttribute("aria-hidden", "false");
+          dom.btnHelp.setAttribute("aria-expanded", "true");
+        }
+      }
+
+      function closeOverlay() {
+        state.activeOverlay = null;
+        state.previousOverlay = null;
+        dom.scrim.classList.remove("is-open");
+        dom.scrim.setAttribute("aria-hidden", "true");
+
+        dom.drawer.classList.remove("is-open");
+        dom.drawer.setAttribute("aria-hidden", "true");
+        dom.btnRecords.setAttribute("aria-expanded", "false");
+
+        dom.helpModal.classList.remove("is-open");
+        dom.helpModal.setAttribute("aria-hidden", "true");
+        dom.btnHelp.setAttribute("aria-expanded", "false");
+
+        dom.dialogModal.classList.remove("is-open");
+        dom.dialogModal.setAttribute("aria-hidden", "true");
+      }
+
+      dom.moodButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setMood(btn.dataset.mood);
+        });
+      });
+
+      dom.modeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setMode(btn.dataset.mode);
+        });
+      });
+
+      dom.thoughtInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          handleDraw();
+        }
+      });
+
+      dom.btnDraw.addEventListener("click", handleDraw);
+      dom.btnRedraw.addEventListener("click", handleRedraw);
+      dom.btnBack.addEventListener("click", handleBack);
+
+      dom.btnNote.addEventListener("click", function () {
+        dom.noteInput.focus();
+      });
+
+      dom.noteInput.addEventListener("input", function () {
+        const rec = getCurrentRecord();
+        if (!rec) {
+          return;
+        }
+        rec.note = dom.noteInput.value;
+        saveRecords();
+        flashSaveStatus();
+      });
+
+      dom.doneCheckbox.addEventListener("change", function () {
+        const rec = getCurrentRecord();
+        dom.doneCheckLabel.classList.toggle("is-checked", dom.doneCheckbox.checked);
+        if (!rec) {
+          return;
+        }
+        rec.done = dom.doneCheckbox.checked;
+        saveRecords();
+        flashSaveStatus();
+      });
+
+      dom.btnSound.addEventListener("click", function () {
+        state.isMuted = !state.isMuted;
+        applySoundUi();
+        savePrefs();
+        showToast(state.isMuted ? "已静音" : "声音开了");
+      });
+
+      dom.btnRecords.addEventListener("click", function () {
+        openOverlay("drawer");
+      });
+
+      dom.btnHelp.addEventListener("click", function () {
+        openOverlay("help");
+      });
+
+      dom.btnCloseDrawer.addEventListener("click", closeOverlay);
+      dom.btnCloseHelp.addEventListener("click", closeOverlay);
+      dom.btnHelpOk.addEventListener("click", closeOverlay);
+      dom.btnCloseDialog.addEventListener("click", closeDialog);
+      dom.dialogModal.addEventListener("click", function (event) {
+        if (event.target === dom.dialogModal) {
+          closeDialog();
+        }
+      });
+
+      dom.scrim.addEventListener("click", function () {
+        if (state.activeOverlay === "dialog") {
+          closeDialog();
+        } else {
+          closeOverlay();
+        }
+      });
+
+      dom.btnExport.addEventListener("click", exportRecordsJson);
+      dom.btnImport.addEventListener("click", function () {
+        dom.importFile.click();
+      });
+      dom.importFile.addEventListener("change", handleImportFileChange);
+      dom.btnClear.addEventListener("click", promptClearRecords);
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && state.activeOverlay) {
+          if (state.activeOverlay === "dialog") {
+            closeDialog();
+          } else {
+            closeOverlay();
+          }
+        }
+      });
+
+      // 初始化：时段问候语、本地偏好与记录加载
+      updateGreeting();
+      loadPrefs();
+      applySoundUi();
+      loadRecords();
+    })();
+  </script>
+</body>
+</html>
